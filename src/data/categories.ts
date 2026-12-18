@@ -1,0 +1,81 @@
+import type { Category } from '../types/news';
+
+export const INITIAL_CATEGORIES: Category[] = [
+  {
+    id: 'cat-ap',
+    nameTe: 'ఆంధ్రప్రదేశ్',
+    nameEn: 'Andhra Pradesh',
+    slug: 'andhra-pradesh',
+    description: 'ఆంధ్రప్రదేశ్ రాష్ట్ర తాజా వార్తలు, ప్రభుత్వ పథకాలు, అభివృద్ధి కార్యక్రమాలు మరియు జిల్లాల సమాచారం.',
+  },
+  {
+    id: 'cat-ts',
+    nameTe: 'తెలంగాణ',
+    nameEn: 'Telangana',
+    slug: 'telangana',
+    description: 'తెలంగాణ రాష్ట్ర విశేషాలు, హైదరాబాద్ నగర వార్తలు, పాలన మరియు ప్రజా సమస్యలు.',
+  },
+  {
+    id: 'cat-nat',
+    nameTe: 'జాతీయ వార్తలు',
+    nameEn: 'National',
+    slug: 'national',
+    description: 'దేశవ్యాప్తంగా జరుగుతున్న కీలక పరిణామాలు, పార్లమెంట్ నిర్ణయాలు మరియు జాతీయ విధానాలు.',
+  },
+  {
+    id: 'cat-int',
+    nameTe: 'అంతర్జాతీయ వార్తలు',
+    nameEn: 'International',
+    slug: 'international',
+    description: 'ప్రపంచ దేశాల వార్తలు, దౌత్య సంబంధాలు, ఆర్థిక మరియు సాంకేతిక పరిణామాలు.',
+  },
+  {
+    id: 'cat-pol',
+    nameTe: 'రాజకీయాలు',
+    nameEn: 'Politics',
+    slug: 'politics',
+    description: 'తెలుగు రాష్ట్రాలు మరియు జాతీయ రాజకీయ విశ్లేషణలు, పార్టీల వ్యూహాలు.',
+  },
+  {
+    id: 'cat-cin',
+    nameTe: 'సినిమా',
+    nameEn: 'Cinema',
+    slug: 'cinema',
+    description: 'టాలీవుడ్ తాజా అప్‌డేట్స్, సినిమా సమీక్షలు, ట్రైలర్ లాంచ్ మరియు సినీ విశేషాలు.',
+  },
+  {
+    id: 'cat-spo',
+    nameTe: 'క్రీడలు',
+    nameEn: 'Sports',
+    slug: 'sports',
+    description: 'క్రికెట్, బ్యాడ్మింటన్, అథ్లెటిక్స్ మరియు అంతర్జాతీయ క్రీడా పోటీల సమగ్ర సమాచారం.',
+  },
+  {
+    id: 'cat-edu',
+    nameTe: 'విద్య',
+    nameEn: 'Education',
+    slug: 'education',
+    description: 'ఉద్యోగ నోటిఫికేషన్లు, ప్రవేశ పరీక్షలు, ఫలితాలు మరియు విద్యా రంగ సంస్కరణలు.',
+  },
+  {
+    id: 'cat-hea',
+    nameTe: 'ఆరోగ్యం',
+    nameEn: 'Health',
+    slug: 'health',
+    description: 'ఆరోగ్య సూచనలు, వైద్య రంగ ఆవిష్కరణలు, జీవనశైలి మరియు పోషకాహార మార్గదర్శకాలు.',
+  },
+  {
+    id: 'cat-agr',
+    nameTe: 'వ్యవసాయం',
+    nameEn: 'Agriculture',
+    slug: 'agriculture',
+    description: 'రైతు సంక్షేమ పథకాలు, మార్కెట్ ధరలు, ఆధునిక సాగు పద్ధతులు మరియు వాతావరణ సమాచారం.',
+  },
+  {
+    id: 'cat-bus',
+    nameTe: 'వ్యాపారం',
+    nameEn: 'Business',
+    slug: 'business',
+    description: 'స్టాక్ మార్కెట్, ఐటీ రంగం, స్టార్టప్‌లు, బంగారం ధరలు మరియు ఆర్థిక విశ్లేషణలు.',
+  },
+];
