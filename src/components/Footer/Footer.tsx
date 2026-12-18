@@ -10,6 +10,7 @@ import {
 import { FacebookIcon, YoutubeIcon, InstagramIcon } from '../SocialIcons';
 import { useNewsStore } from '../../store/newsStore';
 import { EXTERNAL_LINKS, PORTAL_CONFIG } from '../../utils/constants';
+import brandLogo from '../../assets/logo.jpeg';
 
 export function Footer() {
   const categories = useNewsStore((s) => s.categories);
@@ -22,26 +23,12 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand & About */}
           <div>
-            <Link to="/" className="inline-flex items-center gap-2.5 mb-4">
-              {settings.logoUrl ? (
-                <img
-                  src={settings.logoUrl}
-                  alt={settings.nameFullTe}
-                  className="w-10 h-10 rounded-md object-cover border border-slate-700"
-                />
-              ) : (
-                <div className="w-10 h-10 rounded-md bg-red-700 text-white flex items-center justify-center font-extrabold text-xl">
-                  తె
-                </div>
-              )}
-              <div>
-                <div className="text-xl font-extrabold text-white leading-none">
-                  {settings.nameFullTe}
-                </div>
-                <div className="text-[10px] tracking-widest text-slate-400 uppercase mt-1">
-                  {settings.nameEn}
-                </div>
-              </div>
+            <Link to="/" className="inline-block bg-white rounded-md p-2 mb-4 shadow-xs">
+              <img
+                src={settings.logoUrl || brandLogo}
+                alt={settings.nameFullTe}
+                className="h-12 w-auto object-contain"
+              />
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed mb-4">
               ఆంధ్రప్రదేశ్, తెలంగాణ మరియు జాతీయ, అంతర్జాతీయ వార్తలను వేగంగా, నిష్పక్షపాతంగా పాఠకులకు అందించే డిజిటల్ తెలుగు వార్తా వేదిక.

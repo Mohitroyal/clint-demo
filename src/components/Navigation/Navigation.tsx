@@ -2,6 +2,7 @@ import { NavLink, Link } from 'react-router-dom';
 import { Home, X, Tv, Newspaper, ShieldCheck } from 'lucide-react';
 import { useNewsStore } from '../../store/newsStore';
 import { EXTERNAL_LINKS } from '../../utils/constants';
+import brandLogo from '../../assets/logo.jpeg';
 
 interface NavigationProps {
   isMobileMenuOpen: boolean;
@@ -66,17 +67,16 @@ export function Navigation({
             onClick={onCloseMobileMenu}
           />
           <aside className="relative w-72 max-w-[85vw] bg-white h-full shadow-2xl flex flex-col z-10 overflow-y-auto">
-            <div className="flex items-center justify-between px-4 py-3.5 bg-slate-900 text-white">
-              <div>
-                <div className="font-bold text-base">{settings.nameFullTe}</div>
-                <div className="text-[10px] text-slate-400 tracking-wider uppercase">
-                  {settings.nameEn}
-                </div>
-              </div>
+            <div className="flex items-center justify-between px-4 py-3 bg-white border-b border-slate-200">
+              <img
+                src={settings.logoUrl || brandLogo}
+                alt={settings.nameFullTe}
+                className="h-10 w-auto object-contain"
+              />
               <button
                 type="button"
                 onClick={onCloseMobileMenu}
-                className="p-1.5 rounded hover:bg-slate-800 text-slate-300"
+                className="p-1.5 rounded hover:bg-slate-100 text-slate-600"
                 aria-label="Close menu"
               >
                 <X className="w-5 h-5" />

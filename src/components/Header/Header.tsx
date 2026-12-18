@@ -15,6 +15,7 @@ import { EXTERNAL_LINKS, PORTAL_CONFIG } from '../../utils/constants';
 import { getCurrentTeluguHeaderDate } from '../../utils/date';
 import { useNewsStore } from '../../store/newsStore';
 import { Advertisement } from '../Advertisement/Advertisement';
+import brandLogo from '../../assets/logo.jpeg';
 
 interface HeaderProps {
   onToggleMobileMenu: () => void;
@@ -129,27 +130,12 @@ export function Header({ onToggleMobileMenu, isMobileMenuOpen }: HeaderProps) {
               {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
 
-            <Link to="/" className="flex items-center gap-2.5 group">
-              {settings.logoUrl ? (
-                <img
-                  src={settings.logoUrl}
-                  alt={settings.nameFullTe}
-                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-md object-cover border border-slate-200 shrink-0"
-                />
-              ) : (
-                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-md bg-red-700 text-white flex items-center justify-center font-extrabold text-xl sm:text-2xl shadow-sm group-hover:bg-red-800 transition-colors shrink-0">
-                  తె
-                </div>
-              )}
-              <div>
-                <div className="text-xl sm:text-3xl font-extrabold tracking-tight text-slate-900 leading-none">
-                  {settings.nameTe}{' '}
-                  <span className="text-red-700">న్యూస్</span>
-                </div>
-                <div className="text-[10px] sm:text-xs font-semibold tracking-widest text-slate-500 uppercase mt-1">
-                  {settings.nameEn}
-                </div>
-              </div>
+            <Link to="/" className="flex items-center group shrink-0">
+              <img
+                src={settings.logoUrl || brandLogo}
+                alt={settings.nameFullTe}
+                className="h-12 sm:h-16 md:h-[72px] w-auto max-w-[210px] sm:max-w-[280px] object-contain"
+              />
             </Link>
           </div>
 

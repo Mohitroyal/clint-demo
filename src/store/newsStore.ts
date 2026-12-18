@@ -17,7 +17,7 @@ const STORAGE_KEYS = {
   CATEGORIES: 'tvn_demo_categories_v1',
   ADMIN_AUTH: 'tvn_demo_admin_auth_v1',
   ADS: 'tvn_demo_ads_v1',
-  SETTINGS: 'tvn_demo_settings_v1',
+  SETTINGS: 'sv_demo_settings_v1',
   ACTIVITY: 'tvn_demo_activity_v1',
 } as const;
 
