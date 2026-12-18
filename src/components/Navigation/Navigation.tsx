@@ -71,7 +71,7 @@ export function Navigation({
               <img
                 src={settings.logoUrl || brandLogo}
                 alt={settings.nameFullTe}
-                className="h-10 w-auto object-contain"
+                className="h-14 w-auto object-contain"
               />
               <button
                 type="button"

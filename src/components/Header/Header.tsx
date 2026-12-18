@@ -134,7 +134,7 @@ export function Header({ onToggleMobileMenu, isMobileMenuOpen }: HeaderProps) {
               <img
                 src={settings.logoUrl || brandLogo}
                 alt={settings.nameFullTe}
-                className="h-12 sm:h-16 md:h-[72px] w-auto max-w-[210px] sm:max-w-[280px] object-contain"
+                className="h-16 sm:h-20 md:h-24 w-auto max-w-[240px] sm:max-w-[340px] lg:max-w-[380px] object-contain"
               />
             </Link>
           </div>

@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useNewsStore } from '../store/newsStore';
+import brandLogo from '../assets/logo.jpeg';
 
 const NAV_ITEMS = [
   { to: '/admin/dashboard', label: 'డ్యాష్‌బోర్డ్ (Overview)', icon: LayoutDashboard },
@@ -46,24 +47,23 @@ export function AdminSidebarLayout() {
 
   const sidebarContent = (
     <div className="flex flex-col h-full bg-slate-900 text-slate-200">
-      <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded bg-red-700 text-white flex items-center justify-center font-extrabold text-lg shrink-0">
-            తె
+      <div className="px-4 py-3.5 border-b border-slate-800 flex items-center justify-between gap-2">
+        <div className="flex-1 min-w-0">
+          <div className="bg-white rounded-md p-2 shadow-xs">
+            <img
+              src={settings.logoUrl || brandLogo}
+              alt={settings.nameFullTe}
+              className="w-full h-14 object-contain"
+            />
           </div>
-          <div className="min-w-0">
-            <div className="font-bold text-sm text-white truncate">
-              {settings.nameFullTe}
-            </div>
-            <div className="text-[10px] text-amber-300 uppercase tracking-wider font-semibold">
-              Admin Demo CMS
-            </div>
+          <div className="text-[10px] text-amber-300 uppercase tracking-wider font-semibold mt-1.5 text-center">
+            Admin Demo CMS
           </div>
         </div>
         <button
           type="button"
           onClick={() => setSidebarOpen(false)}
-          className="lg:hidden p-1 rounded text-slate-400 hover:text-white"
+          className="lg:hidden p-1 rounded text-slate-400 hover:text-white self-start"
           aria-label="Close sidebar"
         >
           <X className="w-5 h-5" />

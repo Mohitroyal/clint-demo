@@ -23,11 +23,11 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand & About */}
           <div>
-            <Link to="/" className="inline-block bg-white rounded-md p-2 mb-4 shadow-xs">
+            <Link to="/" className="inline-block bg-white rounded-md p-2.5 mb-4 shadow-xs">
               <img
                 src={settings.logoUrl || brandLogo}
                 alt={settings.nameFullTe}
-                className="h-12 w-auto object-contain"
+                className="h-16 w-auto object-contain"
               />
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed mb-4">

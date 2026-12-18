@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, Lock, ArrowLeft, ShieldAlert } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useNewsStore } from '../../store/newsStore';
+import brandLogo from '../../assets/logo.jpeg';
 
 export function AdminLogin() {
   const isAdminAuthenticated = useNewsStore((s) => s.isAdminAuthenticated);
@@ -59,15 +60,22 @@ export function AdminLogin() {
         </div>
 
         <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-          <div className="bg-slate-900 text-white px-6 py-5 border-b-2 border-red-700 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-md bg-red-700 flex items-center justify-center font-extrabold text-lg shrink-0">
-              <Lock className="w-5 h-5" />
+          <div className="bg-white px-6 py-4 border-b border-slate-200 flex justify-center">
+            <img
+              src={settings.logoUrl || brandLogo}
+              alt={settings.nameFullTe}
+              className="h-16 w-auto object-contain"
+            />
+          </div>
+          <div className="bg-slate-900 text-white px-6 py-3.5 border-b-2 border-red-700 flex items-center gap-3">
+            <div className="w-8 h-8 rounded-md bg-red-700 flex items-center justify-center shrink-0">
+              <Lock className="w-4 h-4" />
             </div>
             <div>
-              <h1 className="text-lg font-extrabold leading-tight">
-                {settings.nameFullTe} — అడ్మిన్ లాగిన్
+              <h1 className="text-base font-extrabold leading-tight">
+                అడ్మిన్ లాగిన్ (Admin Login)
               </h1>
-              <p className="text-xs text-slate-400">
+              <p className="text-[11px] text-slate-400">
                 Frontend CMS Demonstration Panel
               </p>
             </div>
