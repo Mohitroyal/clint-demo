@@ -20,7 +20,7 @@ export function Advertisement({ variant, className = '' }: AdvertisementProps) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={activeAd.title}
-          className={`hidden lg:block w-[468px] xl:w-[600px] h-[72px] rounded overflow-hidden border border-slate-200 relative group ${className}`}
+          className={`hidden lg:block w-[360px] xl:w-[460px] h-[72px] rounded overflow-hidden border border-slate-200 relative group ${className}`}
         >
           <NewsImage
             src={activeAd.imageUrl}
@@ -84,7 +84,7 @@ export function Advertisement({ variant, className = '' }: AdvertisementProps) {
   if (variant === 'header') {
     return (
       <div
-        className={`hidden lg:flex items-center justify-between bg-slate-100 border border-dashed border-slate-300 rounded px-4 py-2.5 w-[468px] xl:w-[600px] h-[72px] ${className}`}
+        className={`hidden lg:flex items-center justify-between bg-slate-100 border border-dashed border-slate-300 rounded px-4 py-2.5 w-[360px] xl:w-[460px] h-[72px] ${className}`}
         aria-label="Header Advertisement Placeholder"
       >
         <div>

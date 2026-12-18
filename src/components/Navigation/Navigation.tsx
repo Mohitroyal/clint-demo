@@ -2,7 +2,7 @@ import { NavLink, Link } from 'react-router-dom';
 import { Home, X, Tv, Newspaper, ShieldCheck } from 'lucide-react';
 import { useNewsStore } from '../../store/newsStore';
 import { EXTERNAL_LINKS } from '../../utils/constants';
-import brandLogo from '../../assets/logo.jpeg';
+import brandLogo from '../../assets/transperent.png';
 
 interface NavigationProps {
   isMobileMenuOpen: boolean;
@@ -71,7 +71,7 @@ export function Navigation({
               <img
                 src={settings.logoUrl || brandLogo}
                 alt={settings.nameFullTe}
-                className="h-14 w-auto object-contain"
+                className="h-16 w-auto max-w-[220px] object-contain"
               />
               <button
                 type="button"

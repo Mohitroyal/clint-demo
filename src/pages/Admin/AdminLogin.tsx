@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, Lock, ArrowLeft, ShieldAlert } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useNewsStore } from '../../store/newsStore';
-import brandLogo from '../../assets/logo.jpeg';
+import brandLogo from '../../assets/transperent.png';
 
 export function AdminLogin() {
   const isAdminAuthenticated = useNewsStore((s) => s.isAdminAuthenticated);
@@ -64,7 +64,7 @@ export function AdminLogin() {
             <img
               src={settings.logoUrl || brandLogo}
               alt={settings.nameFullTe}
-              className="h-16 w-auto object-contain"
+              className="h-20 w-auto max-w-[320px] object-contain"
             />
           </div>
           <div className="bg-slate-900 text-white px-6 py-3.5 border-b-2 border-red-700 flex items-center gap-3">

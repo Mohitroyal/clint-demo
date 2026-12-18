@@ -10,7 +10,7 @@ import {
 import { FacebookIcon, YoutubeIcon, InstagramIcon } from '../SocialIcons';
 import { useNewsStore } from '../../store/newsStore';
 import { EXTERNAL_LINKS, PORTAL_CONFIG } from '../../utils/constants';
-import brandLogo from '../../assets/logo.jpeg';
+import brandLogo from '../../assets/transperent.png';
 
 export function Footer() {
   const categories = useNewsStore((s) => s.categories);
@@ -27,7 +27,7 @@ export function Footer() {
               <img
                 src={settings.logoUrl || brandLogo}
                 alt={settings.nameFullTe}
-                className="h-16 w-auto object-contain"
+                className="h-20 w-auto max-w-[260px] object-contain"
               />
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed mb-4">

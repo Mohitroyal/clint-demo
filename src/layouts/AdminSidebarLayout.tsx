@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useNewsStore } from '../store/newsStore';
-import brandLogo from '../assets/logo.jpeg';
+import brandLogo from '../assets/transperent.png';
 
 const NAV_ITEMS = [
   { to: '/admin/dashboard', label: 'డ్యాష్‌బోర్డ్ (Overview)', icon: LayoutDashboard },
@@ -53,7 +53,7 @@ export function AdminSidebarLayout() {
             <img
               src={settings.logoUrl || brandLogo}
               alt={settings.nameFullTe}
-              className="w-full h-14 object-contain"
+              className="w-full h-[72px] object-contain"
             />
           </div>
           <div className="text-[10px] text-amber-300 uppercase tracking-wider font-semibold mt-1.5 text-center">

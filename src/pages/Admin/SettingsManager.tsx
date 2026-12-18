@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Save, Upload } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useNewsStore } from '../../store/newsStore';
-import brandLogo from '../../assets/logo.jpeg';
+import brandLogo from '../../assets/transperent.png';
 
 export function SettingsManager() {
   const settings = useNewsStore((s) => s.settings);
@@ -95,7 +95,7 @@ export function SettingsManager() {
               <img
                 src={form.logoUrl || brandLogo}
                 alt="Logo preview"
-                className="h-12 w-auto max-w-[160px] rounded object-contain border border-slate-300 bg-white p-1"
+                className="h-16 w-auto max-w-[220px] rounded object-contain border border-slate-300 bg-white p-1"
               />
               <div>
                 <div className="text-xs font-bold text-slate-800">

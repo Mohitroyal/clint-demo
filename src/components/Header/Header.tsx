@@ -15,7 +15,7 @@ import { EXTERNAL_LINKS, PORTAL_CONFIG } from '../../utils/constants';
 import { getCurrentTeluguHeaderDate } from '../../utils/date';
 import { useNewsStore } from '../../store/newsStore';
 import { Advertisement } from '../Advertisement/Advertisement';
-import brandLogo from '../../assets/logo.jpeg';
+import brandLogo from '../../assets/transperent.png';
 
 interface HeaderProps {
   onToggleMobileMenu: () => void;
@@ -134,7 +134,7 @@ export function Header({ onToggleMobileMenu, isMobileMenuOpen }: HeaderProps) {
               <img
                 src={settings.logoUrl || brandLogo}
                 alt={settings.nameFullTe}
-                className="h-16 sm:h-20 md:h-24 w-auto max-w-[240px] sm:max-w-[340px] lg:max-w-[380px] object-contain"
+                className="h-20 sm:h-24 md:h-28 w-auto max-w-[280px] sm:max-w-[400px] lg:max-w-[460px] object-contain"
               />
             </Link>
           </div>
