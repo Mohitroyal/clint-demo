@@ -109,7 +109,7 @@ export function Article() {
     const encodedUrl = encodeURIComponent(shareUrl);
     const encodedTitle = encodeURIComponent(article.title);
     const whatsappText = encodeURIComponent(
-      `*${article.title}*\n\n${article.shortDescription}\n\nపూర్తి వార్త చదవండి:\n${shareUrl}`
+      `సూర్య వాస్తవం - ${article.title}\n${shareUrl}`
     );
     const urls = {
       whatsapp: `https://wa.me/?text=${whatsappText}`,
