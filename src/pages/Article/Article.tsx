@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   Calendar,
@@ -7,6 +7,7 @@ import {
   Share2,
   MessageCircle,
   Link as LinkIcon,
+  Image as ImageIcon,
 } from 'lucide-react';
 import { FacebookIcon } from '../../components/SocialIcons';
 import toast from 'react-hot-toast';
@@ -21,14 +22,40 @@ export function Article() {
   const { slug } = useParams<{ slug: string }>();
   const articles = useNewsStore((s) => s.articles);
   const categories = useNewsStore((s) => s.categories);
+  const [sharingPhoto, setSharingPhoto] = useState(false);
+
+  const article = articles.find(
+    (a) => a.slug === slug && a.status === 'published'
+  );
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [slug]);
 
-  const article = articles.find(
-    (a) => a.slug === slug && a.status === 'published'
-  );
+  useEffect(() => {
+    if (!article) return;
+    document.title = `${article.title} | సూర్య వాస్తవం`;
+
+    const setMeta = (attr: 'property' | 'name', key: string, content: string) => {
+      let el = document.querySelector(`meta[${attr}="${key}"]`);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', content);
+    };
+
+    setMeta('property', 'og:type', 'article');
+    setMeta('property', 'og:title', article.title);
+    setMeta('property', 'og:description', article.shortDescription);
+    setMeta('property', 'og:image', article.imageUrl);
+    setMeta('property', 'og:url', window.location.href);
+    setMeta('name', 'twitter:card', 'summary_large_image');
+    setMeta('name', 'twitter:title', article.title);
+    setMeta('name', 'twitter:description', article.shortDescription);
+    setMeta('name', 'twitter:image', article.imageUrl);
+  }, [article]);
 
   if (!article) {
     return (
@@ -81,13 +108,57 @@ export function Article() {
   const handleSocialShare = (platform: 'whatsapp' | 'facebook' | 'twitter') => {
     const encodedUrl = encodeURIComponent(shareUrl);
     const encodedTitle = encodeURIComponent(article.title);
+    const whatsappText = encodeURIComponent(
+      `*${article.title}*\n\n${article.shortDescription}\n\nపూర్తి వార్త చదవండి:\n${shareUrl}`
+    );
     const urls = {
-      whatsapp: `https://wa.me/?text=${encodedTitle}%20${encodedUrl}`,
+      whatsapp: `https://wa.me/?text=${whatsappText}`,
       facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
       twitter: `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`,
     };
     window.open(urls[platform], '_blank', 'noopener,noreferrer');
     toast.success('షేర్ విండో తెరవబడింది');
+  };
+
+  const handleShareWithPhoto = async () => {
+    if (!navigator.share) {
+      handleSocialShare('whatsapp');
+      return;
+    }
+
+    setSharingPhoto(true);
+    try {
+      const shareData: ShareData = {
+        title: article.title,
+        text: `${article.title}\n\n${article.shortDescription}`,
+        url: shareUrl,
+      };
+
+      try {
+        const resp = await fetch(article.imageUrl);
+        if (resp.ok) {
+          const blob = await resp.blob();
+          const ext = blob.type.includes('png') ? 'png' : 'jpg';
+          const file = new File([blob], `${article.slug}.${ext}`, {
+            type: blob.type || 'image/jpeg',
+          });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            shareData.files = [file];
+          }
+        }
+      } catch {
+        // Fallback to sharing title + text + url if image fetch is blocked by CORS
+      }
+
+      await navigator.share(shareData);
+      toast.success('వార్త మరియు ఫోటో షేర్ చేయబడ్డాయి!');
+    } catch (err) {
+      if ((err as Error)?.name !== 'AbortError') {
+        handleSocialShare('whatsapp');
+      }
+    } finally {
+      setSharingPhoto(false);
+    }
   };
 
   return (
@@ -159,6 +230,17 @@ export function Article() {
                   <Share2 className="w-3.5 h-3.5" />
                   <span>షేర్:</span>
                 </span>
+                <button
+                  type="button"
+                  disabled={sharingPhoto}
+                  onClick={handleShareWithPhoto}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-red-700 hover:bg-red-800 text-white text-xs font-bold transition-colors disabled:opacity-60"
+                  aria-label="Share with photo"
+                  title="ఫోటోతో షేర్ చేయండి"
+                >
+                  <ImageIcon className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">ఫోటోతో షేర్</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => handleSocialShare('whatsapp')}
